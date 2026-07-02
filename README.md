@@ -1,36 +1,186 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Next.js Authentication System
+
+A modern authentication application built with Next.js, Better Auth, and MongoDB Atlas. This project demonstrates secure user authentication using email/password credentials and Google OAuth, along with session management and protected routes.
+
+## Features
+
+* User Registration
+* User Login
+* Google OAuth Authentication
+* Secure Session Management
+* Protected Routes
+* MongoDB Atlas Integration
+* Responsive User Interface
+* Next.js App Router
+* Reusable UI Components with shadcn/ui
+
+## Tech Stack
+
+### Framework & Frontend
+
+* Next.js
+* React
+* Tailwind CSS
+* shadcn/ui
+
+### Authentication
+
+* Better Auth
+* Google OAuth
+
+### Database
+
+* MongoDB Atlas
+* MongoDB Driver
+
+## Project Structure
+
+```bash
+app/
+├── api/
+│   └── auth/
+├── login/
+├── register/
+├── welcome/
+└── layout.js
+
+components/
+├── login-form.jsx
+├── register-form.jsx
+└── ui/
+
+lib/
+├── auth.js
+└── utils.js
+
+db/
+└── mongodb.js
+```
 
 ## Getting Started
 
-First, run the development server:
+### Clone the Repository
+
+```bash
+git clone <repository-url>
+cd <project-name>
+```
+
+### Install Dependencies
+
+```bash
+npm install
+```
+
+### Environment Variables
+
+Create a `.env.local` file in the root directory and add the following variables:
+
+```env
+MONGODB_URI=your_mongodb_atlas_connection_string
+
+BETTER_AUTH_SECRET=your_secret_key
+BETTER_AUTH_URL=http://localhost:3000
+
+GOOGLE_CLIENT_ID=your_google_client_id
+GOOGLE_CLIENT_SECRET=your_google_client_secret
+```
+
+### Run the Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open:
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Authentication Flow
 
-## Learn More
+1. Users can register with an email and password.
+2. User information is stored securely in MongoDB Atlas.
+3. Better Auth handles authentication and session creation.
+4. Users can also sign in using Google OAuth.
+5. Authenticated users are redirected to protected pages.
+6. Unauthenticated users are restricted from accessing protected routes.
 
-To learn more about Next.js, take a look at the following resources:
+## MongoDB Atlas Setup
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Create a MongoDB Atlas cluster.
+2. Create a database user.
+3. Configure Network Access.
+4. Copy the connection string.
+5. Add it to the `MONGODB_URI` environment variable.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Google OAuth Setup
 
-## Deploy on Vercel
+1. Open Google Cloud Console.
+2. Create a new project.
+3. Configure the OAuth Consent Screen.
+4. Create OAuth Credentials.
+5. Add the following Authorized Redirect URI:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```text
+http://localhost:3000/api/auth/callback/google
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+6. Copy the Client ID and Client Secret into `.env.local`.
+
+## Available Scripts
+
+### Start Development Server
+
+```bash
+npm run dev
+```
+
+### Create Production Build
+
+```bash
+npm run build
+```
+
+### Start Production Server
+
+```bash
+npm run start
+```
+
+### Run Linter
+
+```bash
+npm run lint
+```
+
+## Learning Outcomes
+
+This project helped in understanding:
+
+* Authentication and Authorization
+* Better Auth Integration
+* Session Management
+* OAuth Authentication
+* MongoDB Atlas Integration
+* Next.js App Router
+* API Route Handlers
+* Modern React Development
+* Component-Based Architecture
+
+## Future Improvements
+
+* Email Verification
+* Password Reset Functionality
+* User Profile Management
+* Role-Based Access Control (RBAC)
+* Multi-Factor Authentication
+* Dashboard Integration
+* Dark Mode Support
+
+## Author
+
+Ravi Kumar
+
+Built with Next.js, Better Auth, MongoDB Atlas, and Tailwind CSS.
